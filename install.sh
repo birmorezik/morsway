@@ -6,7 +6,7 @@ if [[ "$ID" == "arch" || "$ID_LIKE" == *"arch"* ]]; then
 
 elif [[ "$ID" == "debian" || "$ID_LIKE" == *"debian"* ]]; then
     sudo apt update
-    sudo apt install sway swaybg swaylock swayidle dunst kitty waybar wlogout grim wl-clipboard cliphist brightnessctl
+    sudo apt install sway swaybg swaylock swayidle dunst kitty waybar wlogout grim wl-clipboard cliphist brightnessctl libnotify-bin rofi
     sleep 5
     echo "For swayfx on Debian / Debian-based distros, please refer to official swayfx installation guide."
     echo "https://github.com/wlrfx/swayfx/blob/master/INSTALL-deb.md"
