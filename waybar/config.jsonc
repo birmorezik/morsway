@@ -1,0 +1,88 @@
+
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "margin-top": 8,
+    "margin-left": 12,
+    "margin-right": 12,
+    "margin-bottom": 0,
+
+    "modules-left": [
+        "sway/workspaces",
+        "sway/mode",
+        "mpris"
+    ],
+    "modules-center": [
+        "sway/window"
+    ],
+    "modules-right": [
+        "tray",
+        "sway/language",
+        "network",
+        "bluetooth",
+        "battery",
+        "clock"
+    ],
+
+    "tray": {
+        "icon-size": 18,
+        "spacing": 10
+    },
+
+    "sway/language": {
+        "format": "Keyboard: {short} {variant}",
+        "tooltip-format": "{long}",
+        "on-click": "swaymsg input type:keyboard xkb_switch_layout next"
+    },
+
+    "network": {
+        "format-wifi": "Wi_Fi: {essid}",
+        "format-ethernet": "eth: {ipaddr}/{cidr}",
+        "format-disconnected": "Wi_Fi: Disconnected",
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "on-click": "kitty nmtui"
+    },
+
+    "bluetooth": {
+        "format": "BT: {status}",
+        "format-connected": "BT: {device_alias}",
+        "format-connected-battery": "BT: {device_alias} {device_battery_percentage}%",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "blueman-manager"
+    },
+
+    "clock": {
+        "interval": 1,
+        "format": "{:%H:%M:%S}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    },
+
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "Batt: {capacity}%",
+        "format-charging": "Charging {capacity}%",
+        "format-plugged": "Plugged {capacity}%"
+    },
+
+    "mpris": {
+        "interval": 2,
+        "format": "{player_icon} {artist} - {title}",
+        "format-paused": "⏸ {artist} - {title}",
+        "format-stopped": "",
+        "player-icons": {
+            "default": "▶",
+        },
+        "status-icons": {
+            "playing": "▶",
+            "paused": "⏸"
+        },
+        "tooltip-format": "{player}: {album}",
+        "max-length": 45
+    }
+}
