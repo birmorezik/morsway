@@ -2,42 +2,47 @@
 . /etc/os-release
 if [[ "$ID" == "arch" || "$ID_LIKE" == *"arch"* ]]; then
     yay
-    yay -S swayfx swaybg swaylock swayidle dunst kitty waybar wlogout grim wl-clipboard cliphist brightnessctl
+    yay -S sway swaybg swaylock swayidle dunst kitty waybar wlogout grim wl-clipboard cliphist brightnessctl libnotify rofi
+    sleep 2
+    echo "sway installed! copying dotfiles."
 
 elif [[ "$ID" == "debian" || "$ID_LIKE" == *"debian"* ]]; then
     sudo apt update
     sudo apt install sway swaybg swaylock swayidle dunst kitty waybar wlogout grim wl-clipboard cliphist brightnessctl libnotify-bin rofi
-    sleep 5
-    echo "For swayfx on Debian / Debian-based distros, please refer to official swayfx installation guide."
-    echo "https://github.com/wlrfx/swayfx/blob/master/INSTALL-deb.md"
     sleep 2
-    echo "If you wish to use these dotfiles without swayfx / eye candy, feel free to install sway instead; then remove the 'Swayfx' section from ~/.config/sway/config."
+    echo "sway installed! copying dotfiles."
+
+elif [[ "$ID" == "fedora" || "$ID_LIKE" == *"fedora"* ]]; then
+    sudo dnf update
+    sudo dnf install sway swaybg swaylock swayidle dunst kitty waybar wlogout grim wl-clipboard cliphist brightnessctl libnotify rofi
+    sleep 2
+    echo "sway installed! copying dotfiles."
 
 else
-    echo "Sorry, but your distro isn't currently supported by the installer; please install swayfx and the requirements manually, then copy the config files to ~/.config"
+    echo "Your distro isn't currently supported, dotfiles will be copied to '~/.config/'"
+    echo "Please refer to your distor's pkg manager, and install the following pkgs manually."
+    sleep 5
+    echo "sway swaybg swaylock swayidle dunst kitty waybar wlogout grim wl-clipboard cliphist brightnessctl libnotify-bin rofi"
 fi
 
 sleep 5
 
 echo "Cloning dotfiles from github..."
 
-set -e
+git clone https://github.com/birmorezik/morsway.git
 
-REPO="https://github.com/birmorezik/morsway.git"
-TMPDIR=$(mktemp -d)
+cp dunst ~/.config/
+cp rofi ~/.config/
+cp kitty ~/.config/
+cp -r sway ~/.config/
+cp -r waybar ~/.config/
 
-git clone --depth=1 "$REPO" "$TMPDIR/morsway"
+if [ test -d ~/Pictures/wall/]; then
+    cp wall.jpeg ~/Pictures/wall/
+else
+    mkdir -p ~/Pictures/wall/
+fi
 
-mkdir -p "$HOME/.config"
-mkdir "$HOME/Pictures/wall"
-
-cp -r "$TMPDIR/morsway/sway"     "$HOME/.config/"
-cp -r "$TMPDIR/morsway/waybar"   "$HOME/.config/"
-cp -r "$TMPDIR/morsway/kitty"    "$HOME/.config/"
-cp -r "$TMPDIR/morsway/rofi"     "$HOME/.config/"
-cp -r "$TMPDIR/morsway/dunst"    "$HOME/.config/"
-cp -r "$TMPDIR/morsway/wall.png" "$HOME/Pictures/wall"
-
-rm -rf "$TMPDIR"
+rm -rf $PWD/morsway/
 
 echo "morsway dotfiles for sway / swayfx installed!"
