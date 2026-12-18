@@ -29,7 +29,7 @@ sleep 5
 
 echo "Cloning dotfiles from github..."
 
-git clone https://github.com/birmorezik/morsway.git
+git clone https://github.com/birmorezik/morsway.git morsway
 
 cp dunst ~/.config/
 cp rofi ~/.config/
