@@ -72,8 +72,12 @@ output * bg /home/nina/Pictures/wall/wall.jpeg fill
 
     # Run ( rofi )
     bindsym mod1+r exec "rofi -show run --show-icons"
-    # Start Zen
+
+    # Start firefox
     bindsym $mod+z exec firefox
+
+    # Start Zed
+    bindsym $mod+x
 
     # Start File manager
     bindsym $mod+e exec $filem
@@ -98,7 +102,7 @@ output * bg /home/nina/Pictures/wall/wall.jpeg fill
 
     # App switching with rofi
     bindsym $mod+Tab exec rofi -show window
- 
+
 # Moving around:
 #
     # Move your focus around
