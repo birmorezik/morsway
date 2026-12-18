@@ -1,6 +1,6 @@
 # MorSway
 
-Minimal, lightweight, functional and PURPLE sway & swayfx dotfiles
+Minimal, lightweight, functional and PURPLE sway, waybar, kitty, and rofi dotfiles
 
 Huge thanks to dear [Parviz](https://github.com/parvizsudo/Aozora), for this README template and a lotta useful info
 
@@ -41,18 +41,18 @@ All configs live in `~/.config/`:
 
 ### Install the required packages
 
-**Arch / Arch-Based Distros:**
+**Arch, Debian, Fedora, and derivatives:**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/birmorezik/morsway/main/install.sh | bash
 ```
 
-**Debian / Debian-Based Distros:**
-- Use the same script as Arch
-
 **Other Distros:**.
-- Install Sway / SwayFX and the necessary apps, then download the conf folders and put them in your ~/.config
-- If you wish to use sway instead of SwayFX, make sure to remove the "SwayFX" section from ~/.config/sway/config
+- The script will copy the configs to their respective destinations, please refer to your distro's pkg manager and install the following pkgs manually:
+ 
+```bash
+sway swaybg swaylock swayidle dunst kitty waybar wlogout grim wl-clipboard cliphist brightnessctl libnotify rofi
+```
 
 ## First launch
 
