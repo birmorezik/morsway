@@ -1,6 +1,6 @@
 [global]
     # Font and geometry
-    font = Sans 10
+    font = Google Sans 10
     width = 300
     height = 300
     offset = 10x50
@@ -12,7 +12,7 @@
     progress_bar_frame_width = 1
     progress_bar_min_width = 150
     progress_bar_max_width = 300
-    
+
     # Progress bar color ($lavender)
     highlight = "#6b3874"
 

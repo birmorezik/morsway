@@ -1,7 +1,8 @@
 configuration {
     modi:                       "drun,run,window";
     show-icons:                 true;
-    font:                       "JetBrainsMono Nerd Font 11";
+    font-family:                "Google Sans 8";
+    /* font:                       "JetBrainsMono Nerd Font 11"; */
     display-drun:               "  Apps";
     display-run:                "  Run";
     display-window:             "🪟  Windows";
