@@ -6,9 +6,12 @@ exec hash dbus-update-activation-environment 2>/dev/null && dbus-update-activati
 
 xwayland enable
 
+exec_always gsettings set org.gnome.desktop.interface font-name "Google Sans 11"
+
 #Visual stuff
 default_border pixel
-font set pango:vazirmatn 10
+font pango:Google Sans 11
+font pango:vazirmatn 10
 gaps inner 8
 gaps outer 5
 smart_gaps off
@@ -24,13 +27,13 @@ set $term kitty
 # Your preferred application launcher
 set $menu "rofi -show drun -show-icons"
 # File manager
-set $filem nautilus
+set $filem cosmic-files
 
 # Waybar
 bar swaybar_command waybar
 
 # Background
-output * bg /home/nina/Pictures/wall/wall.jpeg fill
+output * bg /home/nina/Pictures/wall/wall.png fill
 
 ### Idle configuration
 #
@@ -75,9 +78,6 @@ output * bg /home/nina/Pictures/wall/wall.jpeg fill
 
     # Start firefox
     bindsym $mod+z exec firefox
-
-    # Start Zed
-    bindsym $mod+x
 
     # Start File manager
     bindsym $mod+e exec $filem
@@ -214,4 +214,4 @@ bindsym $mod+r mode "resize"
 
 
 # Start Polkit Agent
-    exec /usr/bin/lxpolkit
+    exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
